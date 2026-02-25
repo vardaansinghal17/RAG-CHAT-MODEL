@@ -2,9 +2,6 @@ import axios from "axios";
 
 const WEAVIATE_URL = "http://localhost:8080";
 
-/**
- * Store a chunk
- */
 export async function saveToWeaviate(text, vector, pdfId) {
   await axios.post(`${WEAVIATE_URL}/v1/objects`, {
     class: "Document",
@@ -16,9 +13,6 @@ export async function saveToWeaviate(text, vector, pdfId) {
   });
 }
 
-/**
- * Search chunks
- */
 export async function searchWeaviate(vector, pdfId) {
   const response = await axios.post(`${WEAVIATE_URL}/v1/graphql`, {
     query: `

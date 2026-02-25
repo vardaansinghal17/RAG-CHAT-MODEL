@@ -1,8 +1,5 @@
 import axios from "axios";
 
-/**
- * Create embeddings using OpenAI (or OpenRouter later if needed)
- */
 export async function createEmbedding(text) {
   const response = await axios.post(
     "https://openrouter.ai/api/v1/embeddings",
@@ -21,9 +18,7 @@ export async function createEmbedding(text) {
   return response.data.data[0].embedding;
 }
 
-/**
- * Ask LLM via OpenRouter (ChatGPT)
- */
+
 export async function askLLM({ context, question }) {
   const response = await axios.post(
     "https://openrouter.ai/api/v1/chat/completions",

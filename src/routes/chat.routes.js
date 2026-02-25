@@ -12,17 +12,9 @@ router.post("/", async (req, res) => {
     if (!question || !pdfId) {
       return res.status(400).json({ error: "question and pdfId required" });
     }
-
-    // 1️⃣ Embed question
     const questionEmbedding = await createEmbedding(question);
-
-    // 2️⃣ Retrieve relevant chunks from Weaviate
     const results = await searchWeaviate(questionEmbedding, pdfId);
-
-    // ✅ FIX IS HERE
     const context = results.map(d => d.content).join("\n");
-
-    // 3️⃣ Ask LLM
     const answer = await askLLM({ context, question });
 
     res.json({ answer });

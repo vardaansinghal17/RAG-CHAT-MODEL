@@ -9,11 +9,9 @@ export async function storeChunks(chunks, documentId, userId = null) {
     const embedding = await createEmbedding(chunk);
     embeddings.push(embedding);
 
-    // store in Weaviate (for search)
     await saveToWeaviate(chunk, embedding, documentId);
   }
 
-  // store in Supabase (for persistence)
   await storeChunksInSupabase({
     documentId,
     userId,
