@@ -1,21 +1,33 @@
 import axios from "axios";
+const WEAVIATE_URL= process.env.WEAVIATE_URL;
 
-const WEAVIATE_URL = "http://localhost:8080";
+const WEAVIATE_API_KEY = process.env.WEAVIATE_API_KEY; 
+
+const headers = {
+  "Content-Type": "application/json",
+  "Authorization": `Bearer ${WEAVIATE_API_KEY}`,
+};
 
 export async function saveToWeaviate(text, vector, pdfId) {
-  await axios.post(`${WEAVIATE_URL}/v1/objects`, {
-    class: "Document",
-    properties: {
-      content: text,
-      pdfId,
+  await axios.post(
+    `${WEAVIATE_URL}/v1/objects`,
+    {
+      class: "Document",
+      properties: {
+        content: text,
+        pdfId,
+      },
+      vector,
     },
-    vector,
-  });
+    { headers }
+  );
 }
 
 export async function searchWeaviate(vector, pdfId) {
-  const response = await axios.post(`${WEAVIATE_URL}/v1/graphql`, {
-    query: `
+  const response = await axios.post(
+    `${WEAVIATE_URL}/v1/graphql`,
+    {
+      query: `
       {
         Get {
           Document(
@@ -32,7 +44,9 @@ export async function searchWeaviate(vector, pdfId) {
         }
       }
     `,
-  });
+    },
+    { headers }
+  );
 
   return response.data.data.Get.Document;
 }
